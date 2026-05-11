@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Service — TBGN</title>
+  <meta name="description" content="Join True Believers Gathering Network live on Zoom for Sunday worship and midweek Bible study." />
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/navbar.css" />
+  <link rel="stylesheet" href="../css/footer.css" />
+  <link rel="stylesheet" href="../css/live.css" />
+</head>
+<body>
+
+<!-- ======= NAVBAR ======= -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="navbar__inner">
+      <a href="../index.html" class="navbar__logo">
+        <div class="navbar__logo-placeholder">TB</div>
+        <div class="navbar__logo-text">
+          <span class="navbar__logo-name">TBGN</span>
+          <span class="navbar__logo-sub">True Believers</span>
+        </div>
+      </a>
+      <ul class="navbar__links">
+        <li><a href="../index.html" class="navbar__link">Home</a></li>
+        <li><a href="sermons.html" class="navbar__link">Sermons</a></li>
+        <li><a href="live.html" class="navbar__link">
+          <span class="navbar__live-dot">Live</span>
+        </a></li>
+        <li><a href="bookstore.html" class="navbar__link">Bookstore</a></li>
+        <li><a href="about.html" class="navbar__link">About</a></li>
+        <li><a href="contact.html" class="navbar__link">Contact</a></li>
+      </ul>
+      <a href="bookstore.html" class="navbar__cta">Get a Book</a>
+      <button class="navbar__hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="navbar__mobile">
+    <a href="../index.html" class="navbar__link">Home</a>
+    <a href="sermons.html" class="navbar__link">Sermons</a>
+    <a href="live.html" class="navbar__link">Live</a>
+    <a href="bookstore.html" class="navbar__link">Bookstore</a>
+    <a href="about.html" class="navbar__link">About</a>
+    <a href="contact.html" class="navbar__link">Contact</a>
+  </div>
+</nav>
+
+<!-- ======= PAGE HERO ======= -->
+<section class="live-hero">
+  <div class="container">
+    <div class="live-hero__inner">
+      <div class="fade-in">
+        <span class="section-label">Worship Together</span>
+        <h1 class="section-title">Live Service</h1>
+        <p class="section-subtitle">
+          Join us in real time for worship, the Word, and prayer — wherever you are in the world.
+        </p>
+      </div>
+      <div class="live-status is-offline fade-in" id="liveStatus">
+        <div class="live-status__dot"></div>
+        <div class="live-status__text">Currently Offline</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= MAIN CONTENT ======= -->
+<section class="live-main">
+  <div class="container">
+    <div class="live-main__grid">
+
+      <!-- Stream Area (populated by JS) -->
+      <div>
+        <div id="streamArea">
+          <!-- Filled by live.js based on LIVE_CONFIG.isLive -->
+        </div>
+
+        <!-- Zoom Join Details Card (always shown below stream) -->
+        <div class="zoom-join-card fade-in" style="margin-top:20px;">
+          <div class="zoom-join-card__title">Join via Zoom</div>
+          <div class="zoom-join-card__sub">Use the details below to join directly in the Zoom app.</div>
+
+          <div class="zoom-join-card__fields">
+            <div class="zoom-field">
+              <div>
+                <div class="zoom-field__label">Meeting ID</div>
+                <div class="zoom-field__value" id="zoomMeetingId">Loading...</div>
+              </div>
+              <button class="zoom-field__copy" onclick="copyToClipboard(document.getElementById('zoomMeetingId').textContent, this)">Copy</button>
+            </div>
+
+            <div class="zoom-field">
+              <div>
+                <div class="zoom-field__label">Passcode</div>
+                <div class="zoom-field__value" id="zoomPasscode">Loading...</div>
+              </div>
+              <button class="zoom-field__copy" onclick="copyToClipboard(document.getElementById('zoomPasscode').textContent, this)">Copy</button>
+            </div>
+          </div>
+
+          <a id="zoomJoinBtn" href="#" target="_blank" rel="noopener" class="zoom-join-card__btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17 10.5V7a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h12a1 1 0 001-1v-3.5l4 4v-11l-4 4z"/>
+            </svg>
+            Join on Zoom
+          </a>
+          <p class="zoom-join-card__note">
+            Don't have Zoom? <a href="https://zoom.us/download" target="_blank" rel="noopener" style="color:var(--gold);">Download it free here.</a><br/>
+            You can also join from your browser if prompted.
+          </p>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="live-sidebar">
+
+        <!-- Countdown -->
+        <div class="countdown-card fade-in">
+          <div class="countdown-card__label">Next Service In</div>
+          <div class="countdown-grid">
+            <div class="countdown-unit">
+              <div class="countdown-unit__num" id="cdDays">00</div>
+              <div class="countdown-unit__label">Days</div>
+            </div>
+            <div class="countdown-unit">
+              <div class="countdown-unit__num" id="cdHours">00</div>
+              <div class="countdown-unit__label">Hrs</div>
+            </div>
+            <div class="countdown-unit">
+              <div class="countdown-unit__num" id="cdMinutes">00</div>
+              <div class="countdown-unit__label">Min</div>
+            </div>
+            <div class="countdown-unit">
+              <div class="countdown-unit__num" id="cdSeconds">00</div>
+              <div class="countdown-unit__label">Sec</div>
+            </div>
+          </div>
+          <div class="countdown-card__next" id="countdownNext">Calculating...</div>
+        </div>
+
+        <!-- Schedule -->
+        <div class="schedule-card fade-in">
+          <div class="schedule-card__header">
+            <div class="schedule-card__title">Service Schedule</div>
+          </div>
+          <div class="schedule-list" id="scheduleList">
+            <!-- Filled by live.js -->
+          </div>
+        </div>
+
+        <!-- Past sermons -->
+        <div class="past-card fade-in">
+          <div class="past-card__title">Missed a Service?</div>
+          <a href="sermons.html" class="past-card__link">
+            <div class="past-card__icon">🎙️</div>
+            <div class="past-card__info">
+              <div class="past-card__name">Sermon Archive</div>
+              <div class="past-card__sub">Watch all past messages free</div>
+            </div>
+          </a>
+        </div>
+
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ======= FOOTER ======= -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand-logo">
+          <div class="footer__brand-placeholder">TB</div>
+          <div class="footer__brand-name">TBGN</div>
+        </div>
+        <p class="footer__tagline">
+          True Believers Gathering Network — proclaiming the Gospel and equipping the saints.
+        </p>
+        <div class="footer__socials">
+          <a href="#" class="footer__social">▶</a>
+          <a href="#" class="footer__social">f</a>
+          <a href="#" class="footer__social">◎</a>
+          <a href="#" class="footer__social">𝕏</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__col-title">Ministry</div>
+        <ul class="footer__links">
+          <li><a href="sermons.html" class="footer__link">Sermons</a></li>
+          <li><a href="live.html" class="footer__link">Live Service</a></li>
+          <li><a href="bookstore.html" class="footer__link">Bookstore</a></li>
+          <li><a href="about.html" class="footer__link">About TBGN</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__col-title">Support</div>
+        <ul class="footer__links">
+          <li><a href="contact.html" class="footer__link">Contact Us</a></li>
+          <li><a href="#" class="footer__link">FAQs</a></li>
+          <li><a href="#" class="footer__link">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__col-title">Service Times</div>
+        <ul class="footer__links">
+          <li class="footer__link">Sunday: 9:00 AM</li>
+          <li class="footer__link">Wednesday: 6:00 PM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copy">© 2025 <span>True Believers Gathering Network</span>. All rights reserved.</p>
+      <div class="footer__bottom-links">
+        <a href="#" class="footer__bottom-link">Privacy</a>
+        <a href="#" class="footer__bottom-link">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script src="../js/live.js"></script>
+<script>
+  // Populate Zoom fields after config loads
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('zoomMeetingId').textContent = LIVE_CONFIG.zoom.meetingId;
+    document.getElementById('zoomPasscode').textContent  = LIVE_CONFIG.zoom.passcode;
+    document.getElementById('zoomJoinBtn').href          = LIVE_CONFIG.zoom.joinUrl;
+  });
+</script>
+</body>
+</html>

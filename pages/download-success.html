@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Download Your Book — TBGN</title>
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/navbar.css" />
+  <link rel="stylesheet" href="../css/footer.css" />
+  <link rel="stylesheet" href="../css/bookstore.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="navbar__inner">
+      <a href="../index.html" class="navbar__logo">
+        <div class="navbar__logo-placeholder">TB</div>
+        <div class="navbar__logo-text">
+          <span class="navbar__logo-name">TBGN</span>
+          <span class="navbar__logo-sub">True Believers</span>
+        </div>
+      </a>
+      <ul class="navbar__links">
+        <li><a href="../index.html" class="navbar__link">Home</a></li>
+        <li><a href="sermons.html" class="navbar__link">Sermons</a></li>
+        <li><a href="live.html" class="navbar__link"><span class="navbar__live-dot">Live</span></a></li>
+        <li><a href="bookstore.html" class="navbar__link">Bookstore</a></li>
+      </ul>
+      <button class="navbar__hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="navbar__mobile">
+    <a href="../index.html" class="navbar__link">Home</a>
+    <a href="sermons.html" class="navbar__link">Sermons</a>
+    <a href="bookstore.html" class="navbar__link">Bookstore</a>
+  </div>
+</nav>
+
+<!-- SUCCESS CONTENT -->
+<section class="success-section">
+  <div class="container">
+    <div class="success-box fade-in">
+      <div class="success-icon">✓</div>
+      <h1 class="success-title">Payment Successful!</h1>
+      <p class="success-subtitle" id="successSubtitle">
+        Thank you! Your book is ready to download.
+      </p>
+
+      <div style="margin-bottom:32px;">
+        <a id="downloadBtn" href="#" class="success-download-btn" download>
+          📥 Download Your Book
+        </a>
+      </div>
+
+      <p class="success-note" id="successNote">
+        A download link has also been sent to your email address.<br/>
+        If you don't see it, please check your spam folder.<br/><br/>
+        <strong style="color:var(--gold);">God bless you as you read!</strong>
+      </p>
+
+      <div style="margin-top:40px;padding-top:32px;border-top:1px solid var(--border-dim);display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+        <a href="bookstore.html" class="btn btn-outline">Browse More Books</a>
+        <a href="sermons.html" class="btn btn-ghost">Watch Sermons</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__bottom" style="border-top:none;padding-top:0;">
+      <p class="footer__copy">© 2025 <span>True Believers Gathering Network</span>. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script>
+  // Read params from URL
+  const params = new URLSearchParams(window.location.search);
+  const title   = params.get('title') || 'Your Book';
+  const url     = params.get('url')   ? decodeURIComponent(params.get('url')) : '#';
+  const email   = params.get('email') || 'your email';
+
+  document.title = `Download "${title}" — TBGN`;
+  document.getElementById('successSubtitle').textContent =
+    `"${title}" is ready. Thank you for your purchase!`;
+  document.getElementById('successNote').innerHTML =
+    `A copy of your download link has been sent to <strong style="color:var(--gold);">${email}</strong>.<br/>
+     Check your spam folder if you don't see it.<br/><br/>
+     <strong style="color:var(--gold);">God bless you as you read! 🙏</strong>`;
+
+  const btn = document.getElementById('downloadBtn');
+  btn.href = url;
+  btn.setAttribute('download', title + '.pdf');
+
+  // Auto-trigger download
+  if (url !== '#') {
+    setTimeout(() => { btn.click(); }, 1000);
+  }
+</script>
+</body>
+</html>

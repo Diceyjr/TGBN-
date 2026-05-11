@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bookstore — TBGN</title>
+  <meta name="description" content="Buy and instantly download spirit-filled books by Pastor [Name] from True Believers Gathering Network." />
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/navbar.css" />
+  <link rel="stylesheet" href="../css/footer.css" />
+  <link rel="stylesheet" href="../css/bookstore.css" />
+</head>
+<body>
+
+<!-- ======= NAVBAR ======= -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="navbar__inner">
+      <a href="../index.html" class="navbar__logo">
+        <div class="navbar__logo-placeholder">TB</div>
+        <div class="navbar__logo-text">
+          <span class="navbar__logo-name">TBGN</span>
+          <span class="navbar__logo-sub">True Believers</span>
+        </div>
+      </a>
+      <ul class="navbar__links">
+        <li><a href="../index.html" class="navbar__link">Home</a></li>
+        <li><a href="sermons.html" class="navbar__link">Sermons</a></li>
+        <li><a href="live.html" class="navbar__link"><span class="navbar__live-dot">Live</span></a></li>
+        <li><a href="bookstore.html" class="navbar__link">Bookstore</a></li>
+        <li><a href="about.html" class="navbar__link">About</a></li>
+        <li><a href="contact.html" class="navbar__link">Contact</a></li>
+      </ul>
+      <a href="bookstore.html" class="navbar__cta">Get a Book</a>
+      <button class="navbar__hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="navbar__mobile">
+    <a href="../index.html" class="navbar__link">Home</a>
+    <a href="sermons.html" class="navbar__link">Sermons</a>
+    <a href="live.html" class="navbar__link">Live</a>
+    <a href="bookstore.html" class="navbar__link">Bookstore</a>
+    <a href="about.html" class="navbar__link">About</a>
+    <a href="contact.html" class="navbar__link">Contact</a>
+  </div>
+</nav>
+
+<!-- ======= HERO ======= -->
+<section class="store-hero">
+  <div class="container">
+    <div class="store-hero__inner">
+      <div class="fade-in">
+        <span class="section-label">Ministry Books</span>
+        <h1 class="section-title">Bookstore</h1>
+        <p class="section-subtitle">
+          Spirit-filled books to deepen your faith. Pay once, download instantly in PDF & ePub.
+        </p>
+      </div>
+      <div class="fade-in" style="display:flex;align-items:center;gap:10px;padding:12px 20px;background:rgba(201,168,76,0.07);border:1px solid var(--border);border-radius:100px;flex-shrink:0;">
+        <span style="font-size:20px;">📥</span>
+        <span style="font-size:13px;font-weight:500;color:var(--gold);">Instant download after payment</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= FILTERS ======= -->
+<div class="store-filters">
+  <div class="container">
+    <div class="store-filters__inner">
+      <div class="store-filters__search">
+        <span class="store-filters__icon">🔍</span>
+        <input type="text" id="bookSearch" placeholder="Search books..." autocomplete="off" />
+      </div>
+      <div class="store-filters__tags" id="categoryTags"></div>
+      <div class="store-filters__count" id="booksCount">— books</div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= BOOKS GRID ======= -->
+<section class="store-section">
+  <div class="container">
+    <div class="books-grid" id="booksGrid"></div>
+    <div class="store-empty" id="booksEmpty">
+      <div class="store-empty__icon">📚</div>
+      <div class="store-empty__title">No books found</div>
+      <div class="store-empty__sub">Try a different search or category</div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= FOOTER ======= -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand-logo">
+          <div class="footer__brand-placeholder">TB</div>
+          <div class="footer__brand-name">TBGN</div>
+        </div>
+        <p class="footer__tagline">True Believers Gathering Network — proclaiming the Gospel and equipping the saints.</p>
+        <div class="footer__socials">
+          <a href="#" class="footer__social">▶</a>
+          <a href="#" class="footer__social">f</a>
+          <a href="#" class="footer__social">◎</a>
+          <a href="#" class="footer__social">𝕏</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__col-title">Ministry</div>
+        <ul class="footer__links">
+          <li><a href="sermons.html" class="footer__link">Sermons</a></li>
+          <li><a href="live.html" class="footer__link">Live Service</a></li>
+          <li><a href="bookstore.html" class="footer__link">Bookstore</a></li>
+          <li><a href="about.html" class="footer__link">About TBGN</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__col-title">Support</div>
+        <ul class="footer__links">
+          <li><a href="contact.html" class="footer__link">Contact Us</a></li>
+          <li><a href="#" class="footer__link">FAQs</a></li>
+          <li><a href="#" class="footer__link">Refund Policy</a></li>
+          <li><a href="#" class="footer__link">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__col-title">Service Times</div>
+        <ul class="footer__links">
+          <li class="footer__link">Sunday: 9:00 AM</li>
+          <li class="footer__link">Wednesday: 6:00 PM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copy">© 2025 <span>True Believers Gathering Network</span>. All rights reserved.</p>
+      <div class="footer__bottom-links">
+        <a href="#" class="footer__bottom-link">Privacy</a>
+        <a href="#" class="footer__bottom-link">Terms</a>
+        <a href="#" class="footer__bottom-link">Refunds</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script src="../js/bookstore.js"></script>
+</body>
+</html>

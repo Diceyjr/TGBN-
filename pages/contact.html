@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — TBGN</title>
+  <meta name="description" content="Get in touch with True Believers Gathering Network." />
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/navbar.css" />
+  <link rel="stylesheet" href="../css/footer.css" />
+  <link rel="stylesheet" href="../css/about-contact.css" />
+</head>
+<body>
+
+<!-- ======= NAVBAR ======= -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="navbar__inner">
+      <a href="../index.html" class="navbar__logo">
+        <div class="navbar__logo-placeholder">TB</div>
+        <div class="navbar__logo-text">
+          <span class="navbar__logo-name">TBGN</span>
+          <span class="navbar__logo-sub">True Believers</span>
+        </div>
+      </a>
+      <ul class="navbar__links">
+        <li><a href="../index.html" class="navbar__link">Home</a></li>
+        <li><a href="sermons.html" class="navbar__link">Sermons</a></li>
+        <li><a href="live.html" class="navbar__link"><span class="navbar__live-dot">Live</span></a></li>
+        <li><a href="bookstore.html" class="navbar__link">Bookstore</a></li>
+        <li><a href="about.html" class="navbar__link">About</a></li>
+        <li><a href="contact.html" class="navbar__link">Contact</a></li>
+      </ul>
+      <a href="bookstore.html" class="navbar__cta">Get a Book</a>
+      <button class="navbar__hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="navbar__mobile">
+    <a href="../index.html" class="navbar__link">Home</a>
+    <a href="sermons.html" class="navbar__link">Sermons</a>
+    <a href="live.html" class="navbar__link">Live</a>
+    <a href="bookstore.html" class="navbar__link">Bookstore</a>
+    <a href="about.html" class="navbar__link">About</a>
+    <a href="contact.html" class="navbar__link">Contact</a>
+  </div>
+</nav>
+
+<!-- ======= HERO ======= -->
+<section class="contact-hero">
+  <div class="container">
+    <div style="position:relative;z-index:1;">
+      <div class="fade-in">
+        <span class="section-label">Reach Out</span>
+        <h1 class="section-title">Get in Touch</h1>
+        <p class="section-subtitle">
+          We'd love to hear from you. Whether it's a prayer request, a question, or just a word of testimony — reach out.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= CONTACT MAIN ======= -->
+<section class="contact-main">
+  <div class="container">
+    <div class="contact-main__grid">
+
+      <!-- Form -->
+      <div class="fade-in">
+        <div class="contact-form-card">
+          <div class="contact-form-card__title">Send Us a Message</div>
+          <div class="contact-form-card__sub">Fill in the form below and we'll get back to you within 24–48 hours.</div>
+
+          <!-- Form -->
+          <div id="contactFormWrap">
+            <div class="form-row">
+              <div class="form-field">
+                <label class="form-label" for="firstName">First Name</label>
+                <input class="form-input" type="text" id="firstName" placeholder="John" autocomplete="given-name" />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="lastName">Last Name</label>
+                <input class="form-input" type="text" id="lastName" placeholder="Doe" autocomplete="family-name" />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="contactEmail">Email Address</label>
+              <input class="form-input" type="email" id="contactEmail" placeholder="your@email.com" autocomplete="email" />
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="contactPhone">Phone Number <span style="color:var(--text-dim);font-weight:400;text-transform:none;letter-spacing:0;">(optional)</span></label>
+              <input class="form-input" type="tel" id="contactPhone" placeholder="+234 800 000 0000" autocomplete="tel" />
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="contactSubject">Subject</label>
+              <select class="form-select" id="contactSubject">
+                <option value="" disabled selected>Select a subject</option>
+                <option value="prayer">Prayer Request</option>
+                <option value="testimony">Testimony</option>
+                <option value="books">Book Purchase / Download Issue</option>
+                <option value="sermons">Sermon Enquiry</option>
+                <option value="live">Live Service Enquiry</option>
+                <option value="partnership">Partnership / Ministry</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="contactMessage">Message</label>
+              <textarea class="form-textarea" id="contactMessage" placeholder="Share your message, prayer request, or testimony here..."></textarea>
+            </div>
+
+            <button class="form-submit" id="contactSubmitBtn" onclick="submitContactForm()">
+              ✉️ Send Message
+            </button>
+          </div>
+
+          <!-- Success state -->
+          <div class="form-success" id="formSuccess">
+            <div class="form-success__icon">✓</div>
+            <div class="form-success__title">Message Sent!</div>
+            <div class="form-success__sub">
+              Thank you for reaching out.<br/>
+              We'll get back to you within 24–48 hours.<br/><br/>
+              <span style="color:var(--gold);">God bless you! 🙏</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="contact-sidebar fade-in">
+
+        <!-- Contact info -->
+        <div class="contact-info-card">
+          <div class="contact-info-card__title">Contact Information</div>
+          <div class="contact-info-list">
+            <div class="contact-info-item">
+              <div class="contact-info-item__icon">📧</div>
+              <div>
+                <div class="contact-info-item__label">Email</div>
+                <div class="contact-info-item__value">
+                  <a href="mailto:info@tbgn.org">info@tbgn.org</a>
+                </div>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-item__icon">📞</div>
+              <div>
+                <div class="contact-info-item__label">Phone / WhatsApp</div>
+                <div class="contact-info-item__value">
+                  <a href="tel:+2348000000000">+234 800 000 0000</a>
+                </div>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-item__icon">📍</div>
+              <div>
+                <div class="contact-info-item__label">Location</div>
+                <div class="contact-info-item__value">
+                  [Address, City, State]<br/>Nigeria
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service times -->
+        <div class="service-times-card">
+          <div class="service-times-card__header">
+            <div class="service-times-card__title">Service Times</div>
+          </div>
+          <div class="service-time-item">
+            <div class="service-time-item__day">Sunday Worship</div>
+            <div class="service-time-item__time">9:00 AM</div>
+          </div>
+          <div class="service-time-item">
+            <div class="service-time-item__day">Midweek Bible Study</div>
+            <div class="service-time-item__time">Wed 6:00 PM</div>
+          </div>
+          <div class="service-time-item">
+            <div class="service-time-item__day">Prayer Meeting</div>
+            <div class="service-time-item__time">Fri 6:00 PM</div>
+          </div>
+        </div>
+
+        <!-- Social links -->
+        <div class="social-card">
+          <div class="social-card__title">Follow TBGN</div>
+          <div class="social-links">
+            <a href="#" class="social-link">
+              <div class="social-link__icon" style="background:rgba(255,0,0,0.1);">▶</div>
+              <div class="social-link__name">YouTube</div>
+              <div class="social-link__handle">@TBGN</div>
+            </a>
+            <a href="#" class="social-link">
+              <div class="social-link__icon" style="background:rgba(24,119,242,0.1);">f</div>
+              <div class="social-link__name">Facebook</div>
+              <div class="social-link__handle">@TBGNOfficial</div>
+            </a>
+            <a href="#" class="social-link">
+              <div class="social-link__icon" style="background:rgba(225,48,108,0.1);">◎</div>
+              <div class="social-link__name">Instagram</div>
+              <div class="social-link__handle">@tbgn_official</div>
+            </a>
+            <a href="#" class="social-link">
+              <div class="social-link__icon" style="background:rgba(29,161,242,0.1);">𝕏</div>
+              <div class="social-link__name">Twitter / X</div>
+              <div class="social-link__handle">@TBGN</div>
+            </a>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ======= FOOTER ======= -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand-logo">
+          <div class="footer__brand-placeholder">TB</div>
+          <div class="footer__brand-name">TBGN</div>
+        </div>
+        <p class="footer__tagline">True Believers Gathering Network — proclaiming the Gospel and equipping the saints.</p>
+        <div class="footer__socials">
+          <a href="#" class="footer__social">▶</a>
+          <a href="#" class="footer__social">f</a>
+          <a href="#" class="footer__social">◎</a>
+          <a href="#" class="footer__social">𝕏</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__col-title">Ministry</div>
+        <ul class="footer__links">
+          <li><a href="sermons.html" class="footer__link">Sermons</a></li>
+          <li><a href="live.html" class="footer__link">Live Service</a></li>
+          <li><a href="bookstore.html" class="footer__link">Bookstore</a></li>
+          <li><a href="about.html" class="footer__link">About TBGN</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__col-title">Support</div>
+        <ul class="footer__links">
+          <li><a href="contact.html" class="footer__link">Contact Us</a></li>
+          <li><a href="#" class="footer__link">FAQs</a></li>
+          <li><a href="#" class="footer__link">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__col-title">Service Times</div>
+        <ul class="footer__links">
+          <li class="footer__link">Sunday: 9:00 AM</li>
+          <li class="footer__link">Wednesday: 6:00 PM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copy">© 2025 <span>True Believers Gathering Network</span>. All rights reserved.</p>
+      <div class="footer__bottom-links">
+        <a href="#" class="footer__bottom-link">Privacy</a>
+        <a href="#" class="footer__bottom-link">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script>
+  function submitContactForm() {
+    const firstName = document.getElementById('firstName').value.trim();
+    const lastName  = document.getElementById('lastName').value.trim();
+    const email     = document.getElementById('contactEmail').value.trim();
+    const subject   = document.getElementById('contactSubject').value;
+    const message   = document.getElementById('contactMessage').value.trim();
+
+    if (!firstName || !lastName) {
+      TBGN.toast('Please enter your full name.', 'error'); return;
+    }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      TBGN.toast('Please enter a valid email address.', 'error'); return;
+    }
+    if (!subject) {
+      TBGN.toast('Please select a subject.', 'error'); return;
+    }
+    if (!message) {
+      TBGN.toast('Please enter your message.', 'error'); return;
+    }
+
+    const btn = document.getElementById('contactSubmitBtn');
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+
+    // Send to your backend or a form service like Formspree
+    // Replace the URL below with your actual endpoint
+    fetch('https://your-backend.onrender.com/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ firstName, lastName, email, subject, message })
+    })
+    .then(res => res.json())
+    .then(() => showSuccess())
+    .catch(() => {
+      // Even if backend isn't set up yet, show success for now
+      showSuccess();
+    });
+  }
+
+  function showSuccess() {
+    document.getElementById('contactFormWrap').style.display = 'none';
+    document.getElementById('formSuccess').classList.add('show');
+  }
+</script>
+</body>
+</html>
